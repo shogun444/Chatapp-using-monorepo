@@ -5,14 +5,20 @@ import { ReactNode } from "react";
 interface ButtonProps {
   children: ReactNode;
   className?: string;
-  appName: string;
+  onClick: ()=>void
 }
+export const Button = ({ children, className,onClick}: ButtonProps) => {
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
   return (
     <button
+    style={{
+      borderRadius : 5,
+      padding :5,
+      backgroundColor : "#211E1E",
+      borderColor : "#070606ff"
+    }}
       className={className}
-      onClick={() => alert(`Hello from your ${appName} app!`)}
+      onClick={  onClick }
     >
       {children}
     </button>
